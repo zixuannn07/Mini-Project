@@ -1,0 +1,43 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "Build E-Waste Project",
+            "command": "C:\\msys64\\mingw64\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "-std=c++11",
+                "-Wall",
+                "-Wconversion",
+                "${workspaceFolder}/main.cpp",
+                "${workspaceFolder}/mainpage.cpp",
+                "${workspaceFolder}/register.cpp",
+                "${workspaceFolder}/view.cpp",
+                "${workspaceFolder}/file_handler.cpp",
+                "${workspaceFolder}/input.cpp",
+                "${workspaceFolder}/display.cpp",
+                "${workspaceFolder}/record.cpp",
+                "${workspaceFolder}/update_status.cpp",
+                "${workspaceFolder}/delete_record.cpp",
+                "${workspaceFolder}/weight_calculation.cpp",
+                "${workspaceFolder}/calculate.cpp",
+                "${workspaceFolder}/recyclingreport.cpp",
+                "${workspaceFolder}/summary.cpp",
+                "-o",
+                "${workspaceFolder}/ewaste.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
