@@ -3,8 +3,10 @@
 #include <iomanip>
 using namespace std;
 
+// ============================================================================
 // Programmer: Gan Ee Hom
 // Purpose: Calculate the total weight of recycled E-Waste.
+// ============================================================================
 
 double calculateRecycledWeight(const vector<EWasteRecord>& records)
 {

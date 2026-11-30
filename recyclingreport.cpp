@@ -3,9 +3,12 @@
 #include <iomanip>
 using namespace std;
 
-// Programmer: Gan Ee Hom
-// Purpose: Generate a report showing recycling percentage
+// ============================================================================
+// Programmer : Gan Ee Hom
+// Purpose    : Generate a report showing recycling percentage
 // and overall recycling statistics.
+// ============================================================================
+
 
 void generateRecyclingReport(const vector<EWasteRecord>& records)
 {

@@ -4,10 +4,12 @@
 
 using namespace std;
 
-// Programmer: Gan Ee Hom
-// Purpose: Generate an overview of all registered
-// E-Waste records in the system.
+// ============================================================================
+// Programmer : Gan Ee Hom
+// Purpose    : Generate an overview of all registered
+// ============================================================================
 
+// E-Waste records in the system.
 void generateSummaryReport(const vector<EWasteRecord>& records)
 {
     double totalWeight = calculateTotalWeight(records);

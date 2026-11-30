@@ -5,9 +5,10 @@
 
 using namespace std;
 
-// Programmer: Tan Ee Joe
-// Purpose: Obtain valid text input from the user.
-
+// ============================================================================
+// Programmer : Tan Ee Joe
+// Purpose    : Obtain valid text input from the user.
+// ============================================================================
 string getNonEmptyInput(const string& prompt)
 {
     string value;
@@ -31,9 +32,10 @@ string getNonEmptyInput(const string& prompt)
     }
 }
 
-
-// Programmer: Tan Ee Joe
-// Purpose: Obtain a valid menu choice.
+// ============================================================================
+// Programmer : Tan Ee Joe
+// Purpose    : Obtain a valid menu choice.
+// ============================================================================
 
 int getMenuChoice(int minimum, int maximum)
 {

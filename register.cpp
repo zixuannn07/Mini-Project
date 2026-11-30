@@ -1,10 +1,13 @@
 #include <iostream>
 #include <limits>
+#include <sstream>
 #include "ewaste.hpp"
 using namespace std;
 
-// Programmer: Tan Ee Joe
-// Purpose: Register a new E-Waste item.
+// ============================================================================
+// Programmer : Tan Ee Joe
+// Purpose    : Register a new E-Waste item.
+// ============================================================================
 
 void registerEWaste(vector<EWasteRecord>& records,
                     const string& filename)
@@ -27,17 +30,15 @@ void registerEWaste(vector<EWasteRecord>& records,
     record.itemName = getNonEmptyInput("Enter item name: ");
 
     // Obtain weight
-    cout << "Enter weight (kg): ";
+    string weightInput = getNonEmptyInput("Enter weight (kg): ");
+    istringstream input(weightInput);
+    char extra;
 
-    if (!(cin >> record.weight) || record.weight <= 0)
+    if (!(input >> record.weight) || record.weight <= 0 || (input >> extra))
     {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid weight!" << endl;
-        return;
+    cout << "Invalid weight!\n";
+    return;
     }
-
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
     // Set initial status
     record.status = "Not Recycled";

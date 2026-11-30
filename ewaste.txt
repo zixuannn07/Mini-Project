@@ -3,3 +3,5 @@ E002|Mobile Phone|0.3|Not Recycled
 E003|Television|8|Recycled
 E004|Keyboard|0.8|Recycled
 E005|Printer|5.5|Not Recycled
+E006|Tablet|3|Recycled
+12|charger|12|Not Recycled
