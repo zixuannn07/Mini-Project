@@ -19,32 +19,39 @@ string getDataFilename(int argc, char **argv)
 }
 
 // Split one line into a record. Returns false if the line is invalid.
+// Split one line into a record. Returns false if the line is invalid.
 bool parseRecord(const string &line, EWasteRecord *rec)
 {
     istringstream lineStream(line);
-    string field[4];
+    string field[5];
 
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 5; i++)
     {
         if (!getline(lineStream, field[i], FIELD_DELIMITER))
         {
-            return false;               // fewer than 4 fields
+            return false;               // fewer than 5 fields
         }
     }
 
     istringstream weightStream(field[2]);
-    if (!(weightStream >> rec->weight) || rec->weight <= 0.0)
+    char extra;
+    if (!(weightStream >> rec->weight) || rec->weight <= 0.0 || (weightStream >> extra))
     {
         return false;                   // weight is not a valid number
     }
     if (field[3] != "Recycled" && field[3] != "Not Recycled")
     {
-        return false;                   // unknown status
+        return false;                   // unknown recycling status
+    }
+    if (field[4] != "Pending" && field[4] != "Collected")
+    {
+        return false;                   // unknown collection status
     }
 
-    rec->id       = field[0];
-    rec->itemName = field[1];
-    rec->status   = field[3];
+    rec->id               = field[0];
+    rec->itemName         = field[1];
+    rec->status           = field[3];
+    rec->collectionStatus = field[4];
     return true;
 }
 
@@ -101,10 +108,11 @@ bool saveRecords(const vector<EWasteRecord> &records, const string &filename)
     outFile << setprecision(15);
     for (size_t i = 0; i < records.size(); i++)
     {
-        outFile << records[i].id       << FIELD_DELIMITER
-                << records[i].itemName << FIELD_DELIMITER
-                << records[i].weight   << FIELD_DELIMITER
-                << records[i].status   << "\n";
+        outFile << records[i].id               << FIELD_DELIMITER
+                << records[i].itemName         << FIELD_DELIMITER
+                << records[i].weight           << FIELD_DELIMITER
+                << records[i].status           << FIELD_DELIMITER
+                << records[i].collectionStatus << "\n";
     }
 
     outFile.close();
