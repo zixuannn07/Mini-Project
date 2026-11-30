@@ -39,8 +39,9 @@ void registerEWaste(vector<EWasteRecord>& records,
 
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-    // Set initial status
+    // Set initial statuses
     record.status = "Not Recycled";
+    record.collectionStatus = "Pending";
 
     // Add new record
     records.push_back(record);
