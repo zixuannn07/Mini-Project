@@ -14,6 +14,8 @@
                 "${workspaceFolder}/main.cpp",
                 "${workspaceFolder}/mainpage.cpp",
                 "${workspaceFolder}/register.cpp",
+                "${workspaceFolder}/serchbyid.cpp",
+                "${workspaceFolder}/changestatus.cpp",
                 "${workspaceFolder}/view.cpp",
                 "${workspaceFolder}/file_handler.cpp",
                 "${workspaceFolder}/input.cpp",
