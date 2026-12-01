@@ -1,4 +1,4 @@
-// coders:Luqman Hadi
+// programmer:Luqman Hadi
 //function: to search specific item using its only id
 
 #include <iostream>
