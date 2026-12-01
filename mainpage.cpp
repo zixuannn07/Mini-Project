@@ -103,14 +103,11 @@ void runProgram(const string& filename)
                 break;
 
             case 3:
-                cout << "Search Records" << endl;
-
+                searchRecordUI(records);
                 break;
-            
 
             case 4:
-                 cout << "Update Collection Status" << endl;
-                
+                updateCollectionStatus(records, filename);
                 break;
 
             case 5:

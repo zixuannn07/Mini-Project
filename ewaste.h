@@ -19,6 +19,7 @@ struct EWasteRecord
     string itemName;      // e.g. "Laptop"
     double weight;        // weight in kg
     string status;        // "Recycled" or "Not Recycled"
+    string collectionStatus; // "Pending" or "Collected"
 };
 
 // ---------------- file_handler.cpp ----------------
@@ -58,5 +59,10 @@ int    getMenuChoice(int minimum, int maximum);                     // mainpage.
 void   runProgram(const string& filename);                          // mainpage.cpp
 void   generateRecyclingReport(const vector<EWasteRecord>& records);
 void   generateSummaryReport(const vector<EWasteRecord>& records);
+
+//Luqman Custamization
+
+void searchRecordUI(const vector<EWasteRecord>& records);
+void updateCollectionStatus(vector<EWasteRecord>& records, const string& filename);
 
 #endif

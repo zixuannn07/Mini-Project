@@ -42,6 +42,7 @@ void registerEWaste(vector<EWasteRecord>& records,
 
     // Set initial status
     record.status = "Not Recycled";
+    record.collectionStatus = "Pending";
 
     // Add new record
     records.push_back(record);
