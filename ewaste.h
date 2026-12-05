@@ -1,17 +1,19 @@
 // ============================================================================
 // Programmer : CHAN ZI XUAN
+// Matric No. : 26104264
 // Purpose    : Shared record structure and function declarations.
 // ============================================================================
+
 #ifndef EWASTE_H
 #define EWASTE_H
 
 #include <string>
-#include <vector>
-using namespace std;      // the other members' headers need this
+using namespace std;      
 
 #define DEFAULT_DATA_FILE "ewaste.txt"
 
 const char FIELD_DELIMITER = '|';
+const int  MAX_RECORDS     = 1000;   
 
 struct EWasteRecord
 {
@@ -25,8 +27,8 @@ struct EWasteRecord
 // ---------------- file_handler.cpp ----------------
 string               getDataFilename(int argc, char **argv);
 bool                 parseRecord(const string& line, EWasteRecord *rec);
-vector<EWasteRecord> loadRecords(const string& filename);
-bool                 saveRecords(const vector<EWasteRecord>& records,
+void                 loadRecords(const string& filename, EWasteRecord records[], int *count);
+bool                 saveRecords(const EWasteRecord records[], int count,
                                  const string& filename);
 
 // ---------------- input.cpp ----------------
@@ -38,31 +40,31 @@ void displayRecordRow(const EWasteRecord *rec);
 void displayGoodbye();
 
 // ---------------- record.cpp ----------------
-int searchRecordByID(const vector<EWasteRecord>& records, const string& id);
+int searchRecordByID(const EWasteRecord records[], int count, const string& id);
 
 // ---------------- update_status.cpp ----------------
-void updateRecyclingStatus(vector<EWasteRecord>& records, const string& filename);
+void updateRecyclingStatus(EWasteRecord records[], int count, const string& filename);
 
 // ---------------- delete_record.cpp ----------------
-void deleteRecord(vector<EWasteRecord>& records, const string& filename);
+void deleteRecord(EWasteRecord records[], int *count, const string& filename);
 
 // ---------------- weight_calculation.cpp ----------------
-double calculateTotalWeight(const vector<EWasteRecord>& records);
-void   displayTotalWeight(const vector<EWasteRecord>& records);
+double calculateTotalWeight(const EWasteRecord records[], int count);
+void   displayTotalWeight(const EWasteRecord records[], int count);
 
 // ---------------- calculate.cpp ----------------
-double calculateRecycledWeight(const vector<EWasteRecord>& records);
+double calculateRecycledWeight(const EWasteRecord records[], int count);
 
 // ---------------- other members' files ----------------
-string getNonEmptyInput(const string& prompt);                      // mainpage.cpp
-int    getMenuChoice(int minimum, int maximum);                     // mainpage.cpp
-void   runProgram(const string& filename);                          // mainpage.cpp
-void   generateRecyclingReport(const vector<EWasteRecord>& records);
-void   generateSummaryReport(const vector<EWasteRecord>& records);
+string getNonEmptyInput(const string& prompt);                      
+int    getMenuChoice(int minimum, int maximum);                    
+void   runProgram(const string& filename);                         
+void   generateRecyclingReport(const EWasteRecord records[], int count);
+void   generateSummaryReport(const EWasteRecord records[], int count);
 
 //Luqman Custamization
 
-void searchRecordUI(const vector<EWasteRecord>& records);
-void updateCollectionStatus(vector<EWasteRecord>& records, const string& filename);
+void searchRecordUI(const EWasteRecord records[], int count);
+void updateCollectionStatus(EWasteRecord records[], int count, const string& filename);
 
 #endif

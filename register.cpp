@@ -9,9 +9,19 @@ using namespace std;
 // Purpose    : Register a new E-Waste item.
 // ============================================================================
 
-void registerEWaste(vector<EWasteRecord>& records,
+
+void registerEWaste(EWasteRecord records[],
+                    int &count,
+                    int maxRecords,
                     const string& filename)
 {
+    // Check whether the array is full
+    if (count >= maxRecords)
+    {
+        cout << "Record storage is full!" << endl;
+        return;
+    }
+
     EWasteRecord record;
 
     cout << "\n===== REGISTER E-WASTE =====" << endl;
@@ -20,7 +30,7 @@ void registerEWaste(vector<EWasteRecord>& records,
     record.id = getNonEmptyInput("Enter ID: ");
 
     // Check for duplicate ID
-    if (searchRecordByID(records, record.id) != -1)
+    if (searchRecordByID(records, count, record.id) != -1)
     {
         cout << "ID already exists!" << endl;
         return;
@@ -31,30 +41,34 @@ void registerEWaste(vector<EWasteRecord>& records,
 
     // Obtain weight
     string weightInput = getNonEmptyInput("Enter weight (kg): ");
+
     istringstream input(weightInput);
     char extra;
 
-    if (!(input >> record.weight) || record.weight <= 0 || (input >> extra))
+    if (!(input >> record.weight) ||
+        record.weight <= 0 ||
+        (input >> extra))
     {
-    cout << "Invalid weight!\n";
-    return;
+        cout << "Invalid weight!" << endl;
+        return;
     }
 
     // Set initial status
     record.status = "Not Recycled";
     record.collectionStatus = "Pending";
 
-    // Add new record
-    records.push_back(record);
+    // Add new record into the array
+    records[count] = record;
+    count++;
 
     // Save records
-    if (saveRecords(records, filename))
+    if (saveRecords(records, count, filename))
     {
         cout << "E-Waste registered successfully!" << endl;
     }
     else
     {
-        records.pop_back();
+        count--;
         cout << "Failed to save record!" << endl;
     }
 }

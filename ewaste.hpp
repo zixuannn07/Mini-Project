@@ -4,20 +4,18 @@
 
 // ============================================================================
 // Programmer: Tan Ee Joe
-// Purpose: Declare the function for registering
+// Purpose: Declare the registration function.
 // ============================================================================
 
-// new E-Waste records.
-void registerEWaste(vector<EWasteRecord>& records,
+
+void registerEWaste(EWasteRecord records[],
+                    int &count,
+                    int maxRecords,
                     const string& filename);
 
+// Purpose: Declare the display function.
 
-// ============================================================================
-// Programmer: Tan Ee Joe
-// Purpose: Declare the function for displaying
-// ============================================================================
-
-// all registered E-Waste records.
-void viewRecords(const vector<EWasteRecord>& records);
+void viewRecords(const EWasteRecord records[],
+                 int count);
 
 #endif

@@ -8,12 +8,13 @@ using namespace std;
 // Purpose    : Display all registered E-Waste records.
 // ============================================================================
 
-void viewRecords(const vector<EWasteRecord>& records)
+
+void viewRecords(const EWasteRecord records[], int count)
 {
     cout << "\n===== E-WASTE RECORDS =====" << endl;
 
     // Check whether records exist
-    if (records.empty())
+    if (count == 0)
     {
         cout << "No records available!" << endl;
         return;
@@ -25,10 +26,11 @@ void viewRecords(const vector<EWasteRecord>& records)
          << setw(25) << "Name"
          << setw(15) << "Weight(kg)"
          << setw(20) << "Recycling Status"
+         << setw(20) << "Collection Status"
          << endl;
 
     // Display all records
-    for (size_t i = 0; i < records.size(); i++)
+    for (int i = 0; i < count; i++)
     {
         cout << left
              << setw(10) << records[i].id
@@ -36,9 +38,9 @@ void viewRecords(const vector<EWasteRecord>& records)
              << setw(15) << fixed << setprecision(2)
              << records[i].weight
              << setw(20) << records[i].status
+             << setw(20) << records[i].collectionStatus
              << endl;
     }
 
-    cout << "\nTotal records: "
-         << records.size() << endl;
+    cout << "\nTotal records: " << count << endl;
 }

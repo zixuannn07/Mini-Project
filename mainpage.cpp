@@ -7,72 +7,19 @@ using namespace std;
 
 // ============================================================================
 // Programmer : Tan Ee Joe
-// Purpose    : Obtain valid text input from the user.
+// Purpose    : Control the main menu and execute functions
 // ============================================================================
-string getNonEmptyInput(const string& prompt)
-{
-    string value;
-
-    while (true)
-    {
-        cout << prompt;
-
-        if (!getline(cin, value))
-        {
-            exit(0);
-        }
-
-        if (value.find_first_not_of(" \t\r\n") != string::npos
-            && value.find('|') == string::npos)
-        {
-            return value;
-        }
-
-        cout << "Invalid input! Please try again." << endl;
-    }
-}
-
-// ============================================================================
-// Programmer : Tan Ee Joe
-// Purpose    : Obtain a valid menu choice.
-// ============================================================================
-
-int getMenuChoice(int minimum, int maximum)
-{
-    int choice;
-    string input;
-    char extra;
-
-    while (true)
-    {
-        cout << "Enter your choice: ";
-
-        if (!getline(cin, input))
-        {
-            exit(0);
-        }
-
-        stringstream stream(input);
-
-        if (stream >> choice &&
-            !(stream >> extra) &&
-            choice >= minimum &&
-            choice <= maximum)
-        {
-            return choice;
-        }
-
-        cout << "Invalid choice! Please try again." << endl;
-    }
-}
 
 
 void runProgram(const string& filename)
 {
     int choice;
 
-    // Load existing records from the text file
-    vector<EWasteRecord> records = loadRecords(filename);
+    const int MAX_RECORDS = 1000;
+
+    EWasteRecord records[MAX_RECORDS];
+
+    int count = loadRecords(records, MAX_RECORDS, filename);
 
     do
     {
@@ -95,43 +42,43 @@ void runProgram(const string& filename)
         switch (choice)
         {
             case 1:
-                registerEWaste(records, filename);
+                registerEWaste(records, count, MAX_RECORDS, filename);
                 break;
 
             case 2:
-                viewRecords(records);
+                viewRecords(records, count);
                 break;
 
             case 3:
-                searchRecordUI(records);
+                searchRecordUI(records, count);
                 break;
 
             case 4:
-                updateCollectionStatus(records, filename);
+                updateCollectionStatus(records, count, filename);
                 break;
 
             case 5:
-                updateRecyclingStatus(records, filename);
+                updateRecyclingStatus(records, count, filename);
                 break;
 
             case 6:
-                deleteRecord(records, filename);
+                deleteRecord(records, count, filename);
                 break;
 
             case 7:
-                displayTotalWeight(records);
+                displayTotalWeight(records, count);
                 break;
 
             case 8:
-                calculateRecycledWeight(records);
+                calculateRecycledWeight(records, count);
                 break;
 
             case 9:
-                generateRecyclingReport(records);
+                generateRecyclingReport(records, count);
                 break;
 
             case 10:
-                 generateSummaryReport(records);
+                generateSummaryReport(records, count);
                 break;
 
             case 0:

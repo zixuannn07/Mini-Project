@@ -1,21 +1,22 @@
 // ============================================================================
 // Programmer : CHAN ZI XUAN
+// Matric No. : 26104264
 // Purpose    : Update Recycling Status (Recycled / Not Recycled)
 // ============================================================================
 #include <iostream>
 #include "ewaste.hpp"
 
-void updateRecyclingStatus(vector<EWasteRecord>& records, const string& filename)
+void updateRecyclingStatus(EWasteRecord records[], int count, const string& filename)
 {
     cout << "\n--- UPDATE RECYCLING STATUS ---\n";
 
-    if (records.empty())
+    if (count == 0)
     {
         cout << "There are no records to update.\n";
         return;
     }
 
-    viewRecords(records);
+    viewRecords(records, count);
 
     string id = getNonEmptyInput("Enter the ID of the record to update (0 to cancel): ");
     if (id == "0")
@@ -24,14 +25,14 @@ void updateRecyclingStatus(vector<EWasteRecord>& records, const string& filename
         return;
     }
 
-    int index = searchRecordByID(records, id);
+    int index = searchRecordByID(records, count, id);
     if (index == -1)
     {
         cout << "Error: no record with ID " << id << " was found.\n";
         return;
     }
 
-    EWasteRecord *rec = &records[index];
+    EWasteRecord *rec = &records[index];     // pointer to the chosen array element
 
     cout << "\nSelected record:\n";
     displayRecordRow(rec);
@@ -49,13 +50,13 @@ void updateRecyclingStatus(vector<EWasteRecord>& records, const string& filename
     string oldStatus = rec->status;
     rec->status = newStatus;
 
-    if (saveRecords(records, filename))
+    if (saveRecords(records, count, filename))
     {
         cout << "Status of ID " << rec->id << " updated to " << newStatus << ".\n";
     }
     else
     {
-        rec->status = oldStatus;      // undo if the file was not saved
+        rec->status = oldStatus;     
         cout << "Failed to save the change!\n";
     }
 }

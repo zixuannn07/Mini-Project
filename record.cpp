@@ -1,17 +1,17 @@
 // ============================================================================
 // Programmer : CHAN ZI XUAN
+// Matric No. : 26104264
 // Purpose    : Find a record by ID.
 // ============================================================================
 #include "ewaste.h"
 
-// Returns the position of the record, or -1 if not found.
-int searchRecordByID(const vector<EWasteRecord>& records, const string& id)
+int searchRecordByID(const EWasteRecord records[], int count, const string& id)
 {
-    for (size_t i = 0; i < records.size(); i++)
+    for (int i = 0; i < count; i++)
     {
         if (records[i].id == id)
         {
-           return static_cast<int>(i);
+           return i;
         }
     }
     return -1;
