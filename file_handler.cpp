@@ -76,7 +76,9 @@ bool parseRecord(const string &line, EWasteRecord *rec)
 
 // CHANGED: Original module programmer: CHAN ZI XUAN
 // Purpose: Load the file into a growing array. Return -1 on errors.
-int loadRecords(EWasteRecord *&records, int &capacity, const string& filename)
+int loadRecords(EWasteRecord records[],
+                int maxRecords,
+                const string& filename)
 {
     int count = 0;
 
@@ -129,11 +131,11 @@ int loadRecords(EWasteRecord *&records, int &capacity, const string& filename)
                  << ". No changes made.\n";
             return -1;
         }
-        if (!ensureCapacity(records, capacity, count))
-        {
-            cout << "Error: not enough memory to load all records. No changes made.\n";
-            return -1;
-        }
+        if (count >= maxRecords)
+{
+    cout << "Error: Record storage is full!" << endl;
+    return -1;
+}
         records[count] = temp;
         count++;
     }

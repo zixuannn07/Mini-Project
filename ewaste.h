@@ -13,7 +13,7 @@ using namespace std;
 #define DEFAULT_DATA_FILE "ewaste.txt"
 
 const char FIELD_DELIMITER = '|';
-const int INITIAL_CAPACITY = 16; // Starting capacity, not a record limit.  
+const int MAX_RECORDS = 1000;  
 const double MAX_WEIGHT = 1000.0;
 
 struct EWasteRecord
@@ -28,7 +28,9 @@ struct EWasteRecord
 // ---------------- file_handler.cpp ----------------
 string               getDataFilename(int argc, char **argv);
 bool                 parseRecord(const string& line, EWasteRecord *rec);
-int loadRecords(EWasteRecord *&records, int &capacity, const string& filename);
+int loadRecords(EWasteRecord records[],
+                int maxRecords,
+                const string& filename);
 bool                 saveRecords(const EWasteRecord records[], int count,
                                  const string& filename);
 
@@ -41,8 +43,6 @@ void displayRecordRow(const EWasteRecord *rec);
 void displayGoodbye();
 
 // ---------------- record.cpp ----------------
-// CHANGED: Expand the dynamic array when needed.
-bool ensureCapacity(EWasteRecord *&records, int &capacity, int count);
 int searchRecordByID(const EWasteRecord records[], int count, const string& id);
 
 // ---------------- update_status.cpp ----------------

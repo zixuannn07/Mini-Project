@@ -3,3 +3,5 @@ E001|LAPTOP|3|Recycled|Collected
 E002|DESKTOP|5|Not Recycled|Collected
 E004|MONITOR|2.2999999999999998|Not Recycled|Pending
 E005|TABLET|2.2999999999999998|Recycled|Collected
+E009|MONITOR|2|Not Recycled|Pending
+E006|MOUSE|1.1000000000000001|Not Recycled|Pending

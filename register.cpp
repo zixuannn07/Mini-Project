@@ -9,17 +9,25 @@ using namespace std;
 // Purpose    : Register a new E-Waste item.
 // ============================================================================
 
-void registerEWaste(EWasteRecord *&records,
+void registerEWaste(EWasteRecord records[],
                     int &count,
-                    int &capacity,
+                    int maxRecords,
                     const string& filename)
 {
+    // Check whether the array is full
+    if (count >= maxRecords)
+    {
+        cout << "Record storage is full!" << endl;
+        return;
+    }
+
     EWasteRecord record;
 
     cout << "\n===== REGISTER E-WASTE =====" << endl;
 
     // Obtain ID
     record.id = getNonEmptyInput("Enter ID: ");
+
     if (record.id == "0")
     {
         cout << "ID cannot be 0!" << endl;
@@ -42,28 +50,18 @@ void registerEWaste(EWasteRecord *&records,
     istringstream input(weightInput);
     char extra;
 
-    
     if (!(input >> record.weight) ||
         !isfinite(record.weight) ||
         record.weight <= 0 ||
-        record.weight > MAX_WEIGHT || 
         (input >> extra))
     {
         cout << "Invalid weight!" << endl;
         return;
     }
 
-    
     // Set initial status
     record.status = "Not Recycled";
     record.collectionStatus = "Pending";
-
-    // Expand the array if needed.
-    if (!ensureCapacity(records, capacity, count))
-    {
-        cout << "Not enough memory to register another record!" << endl;
-        return;
-    }
 
     // Add new record into the array
     records[count] = record;
