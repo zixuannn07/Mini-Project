@@ -8,6 +8,9 @@
 #include <sstream>
 #include <iomanip>
 #include <cmath>
+#include <cstdio>
+#include <cerrno>
+#include <limits>
 #include "ewaste.h"
 
 // Programmer: CHAN ZI XUAN
@@ -36,18 +39,17 @@ bool parseRecord(const string &line, EWasteRecord *rec)
         }
     }
 
-    if (lineStream.peek() != char_traits<char>::eof() ||
-        (!line.empty() && line.back() == FIELD_DELIMITER) ||
+    if (!lineStream.eof() ||
         field[0] == "0" ||
-        field[0].find_first_not_of(" \t\r\n") == string::npos ||
-        field[1].find_first_not_of(" \t\r\n") == string::npos)
+        !isValidText(field[0]) ||
+        !isValidText(field[1]))
     {
         return false;
     }
 
     istringstream weightStream(field[2]);
     char extra;
-    if (!(weightStream >> rec->weight) || !isfinite(rec->weight) || rec->weight <= 0.0 || (weightStream >> extra))
+    if (!(weightStream >> rec->weight) || !isfinite(rec->weight) || rec->weight <= 0.0 || rec->weight > MAX_WEIGHT || (weightStream >> extra))
     {
         return false;                   // weight is not a valid number
     }
@@ -72,56 +74,70 @@ bool parseRecord(const string &line, EWasteRecord *rec)
     return true;
 }
 
-// Programmer: CHAN ZI XUAN
-// Purpose: Load valid records into the array and return the record count.
-// Returns -1 if capacity is exceeded, so the original file is not overwritten.
-int loadRecords(EWasteRecord records[], int maxRecords, const string& filename)
+// CHANGED: Original module programmer: CHAN ZI XUAN
+// Purpose: Load the file into a growing array. Return -1 on errors.
+int loadRecords(EWasteRecord *&records, int &capacity, const string& filename)
 {
     int count = 0;
-    ifstream inFile(filename.c_str());
 
+    // A remaining backup may indicate an interrupted save; do not overwrite it.
+    ifstream backup((filename + ".bak").c_str());
+    if (backup)
+    {
+        cout << "Error: backup file exists. Inspect and recover it before continuing.\n";
+        return -1;
+    }
+
+    errno = 0;
+    ifstream inFile(filename.c_str());
+    int openError = errno;
     if (!inFile)
     {
-        cout << "Note: data file '" << filename
-             << "' not found. Starting with an empty record list.\n";
-        return count;
+        if (openError == ENOENT)
+        {
+            cout << "Note: data file not found. Starting with an empty record list.\n";
+            return count;
+        }
+        cout << "Error: cannot open the data file. No changes made.\n";
+        return -1;
     }
 
     string line;
     int lineNo = 0;
-
     while (getline(inFile, line))
     {
         lineNo++;
+        // Accept Windows CRLF as well as Unix LF files.
+        if (!line.empty() && line.back() == '\r')
+        {
+            line.pop_back();
+        }
         if (line.empty())
         {
-            continue;                           // ignore blank lines
+            continue;
         }
-
         EWasteRecord temp;
-        if (parseRecord(line, &temp))
+        if (!parseRecord(line, &temp))
         {
-            if (searchRecordByID(records, count, temp.id) != -1)
-            {
-                cout << "Warning: duplicate ID on line " << lineNo << " was skipped.\n";
-                continue;
-            }
-            if (count >= maxRecords)
-            {
-                cout << "Error: data file exceeds array capacity. No changes made.\n";
-                return -1;
-            }
-            records[count] = temp;
-            count++;
+            cout << "Error: invalid record on line " << lineNo
+                 << ". No changes made.\n";
+            return -1;
         }
-        else
+        if (searchRecordByID(records, count, temp.id) != -1)
         {
-            cout << "Warning: line " << lineNo
-                 << " in the data file is invalid and was skipped.\n";
+            cout << "Error: duplicate ID on line " << lineNo
+                 << ". No changes made.\n";
+            return -1;
         }
+        if (!ensureCapacity(records, capacity, count))
+        {
+            cout << "Error: not enough memory to load all records. No changes made.\n";
+            return -1;
+        }
+        records[count] = temp;
+        count++;
     }
-
-    if (inFile.bad())
+    if (inFile.bad() || !inFile.eof())
     {
         cout << "Error reading data file. No changes made.\n";
         return -1;
@@ -131,28 +147,65 @@ int loadRecords(EWasteRecord records[], int maxRecords, const string& filename)
     return count;
 }
 
-// Programmer: CHAN ZI XUAN
-// Purpose: Write all active array records to the text file.
-bool saveRecords(const EWasteRecord records[], int count, const string &filename)
+// programmer: CHAN ZI XUAN
+// Purpose: Write to a temporary file before replacing the data file.
+// Assumes a regular local file and one program instance at a time.
+bool saveRecords(const EWasteRecord records[], int count, const string& filename)
 {
-    ofstream outFile(filename.c_str());
-
-    if (!outFile)
+    string temporary = filename + ".tmp";
+    string backup = filename + ".bak";
+    ifstream oldBackup(backup.c_str());
+    if (oldBackup)
     {
-        cout << "Error: cannot write to file '" << filename << "'.\n";
+        cout << "Error: backup file exists. Recover it before saving.\n";
         return false;
     }
 
-    outFile << setprecision(15);
+    ofstream outFile(temporary.c_str());
+    if (!outFile)
+    {
+        cout << "Error: cannot create the temporary data file.\n";
+        return false;
+    }
+    outFile << setprecision(numeric_limits<double>::max_digits10);
     for (int i = 0; i < count; i++)
     {
-        outFile << records[i].id               << FIELD_DELIMITER
-                << records[i].itemName         << FIELD_DELIMITER
-                << records[i].weight           << FIELD_DELIMITER
-                << records[i].status           << FIELD_DELIMITER
+        outFile << records[i].id << FIELD_DELIMITER
+                << records[i].itemName << FIELD_DELIMITER
+                << records[i].weight << FIELD_DELIMITER
+                << records[i].status << FIELD_DELIMITER
                 << records[i].collectionStatus << "\n";
     }
-
     outFile.close();
-    return !outFile.fail();
+    if (outFile.fail())
+    {
+        remove(temporary.c_str());
+        cout << "Error: temporary file writing failed. Original file kept.\n";
+        return false;
+    }
+
+    // Move the existing file aside first (works with Windows rename semantics).
+    bool hasBackup = (rename(filename.c_str(), backup.c_str()) == 0);
+    int renameError = errno;
+    if (!hasBackup && renameError != ENOENT)
+    {
+        remove(temporary.c_str());
+        cout << "Error: cannot back up the original file.\n";
+        return false;
+    }
+    if (rename(temporary.c_str(), filename.c_str()) != 0)
+    {
+        if (hasBackup && rename(backup.c_str(), filename.c_str()) != 0)
+        {
+            cout << "Error: restore the original data from " << backup << ".\n";
+        }
+        remove(temporary.c_str());
+        cout << "Error: cannot install the updated data file.\n";
+        return false;
+    }
+    if (hasBackup && remove(backup.c_str()) != 0)
+    {
+        cout << "Warning: new file saved, but the backup could not be removed.\n";
+    }
+    return true;
 }

@@ -7,10 +7,9 @@
 // Purpose: Declare the registration function.
 // ============================================================================
 
-
-void registerEWaste(EWasteRecord records[],
+void registerEWaste(EWasteRecord *&records,
                     int &count,
-                    int maxRecords,
+                    int &capacity,
                     const string& filename);
 
 // Purpose: Declare the display function.

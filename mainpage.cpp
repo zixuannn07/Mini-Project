@@ -6,37 +6,51 @@
 using namespace std;
 
 // ============================================================================
-// Programmer : Tan Ee Joe
-// Purpose    : Obtain valid text input from the user.
+// programmer: Tan Ee Joe
+// Purpose: Reject empty or whitespace-only text and the file delimiter.
 // ============================================================================
+
+bool isValidText(const string& value)
+{
+    bool hasText = false;
+    for (int i = 0; i < static_cast<int>(value.length()); i++)
+    {
+        if (value[i] == FIELD_DELIMITER)
+        {
+            return false;
+        }
+        if (value[i] != ' ' && value[i] != '\t' &&
+            value[i] != '\r' && value[i] != '\n')
+        {
+            hasText = true;
+        }
+    }
+    return hasText;
+}
+
+// Programmer: Tan Ee Joe
+// Purpose: Read and validate non-empty user text.
 string getNonEmptyInput(const string& prompt)
 {
     string value;
-
     while (true)
     {
         cout << prompt;
-
         if (!getline(cin, value))
         {
+            cout << "\nInput closed. Exiting program.\n";
             exit(0);
         }
-
-        if (value.find_first_not_of(" \t\r\n") != string::npos
-            && value.find('|') == string::npos)
+        if (isValidText(value))
         {
             return value;
         }
-
         cout << "Invalid input! Please try again." << endl;
     }
 }
 
-// ============================================================================
-// Programmer : Tan Ee Joe
-// Purpose    : Obtain a valid menu choice.
-// ============================================================================
-
+// Programmer: Tan Ee Joe
+// Purpose: Obtain a valid menu choice using stringstream.
 int getMenuChoice(int minimum, int maximum)
 {
     int choice;
@@ -68,16 +82,18 @@ int getMenuChoice(int minimum, int maximum)
 
 // Programmer: Tan Ee Joe
 // Purpose: Load records and control the main menu.
-void runProgram(const string& filename)
+int runProgram(const string& filename)
 {
     int choice;
 
-    // Load existing records from the text file
-    EWasteRecord records[MAX_RECORDS];
-    int count = loadRecords(records, MAX_RECORDS, filename);
+   
+    EWasteRecord *records = nullptr;
+    int capacity = 0;
+    int count = loadRecords(records, capacity, filename);
     if (count < 0)
     {
-        return;
+        delete[] records;
+        return 1;
     }
 
     do
@@ -90,7 +106,7 @@ void runProgram(const string& filename)
         cout << "4. Update Collection Status" << endl;
         cout << "5. Update Recycling Status" << endl;
         cout << "6. Delete Records" << endl;
-        cout << "7. Calculate Total Registered Weight" << endl;
+        cout << "7. Calculate Registered and Collected Weight" << endl;
         cout << "8. Calculate Recycled Weight" << endl;
         cout << "9. Generate Recycling Report" << endl;
         cout << "10. Generate Report Summary" << endl;
@@ -101,7 +117,7 @@ void runProgram(const string& filename)
         switch (choice)
         {
             case 1:
-                registerEWaste(records, count, MAX_RECORDS, filename);
+                registerEWaste(records, count, capacity, filename);
                 break;
 
             case 2:
@@ -129,7 +145,7 @@ void runProgram(const string& filename)
                 break;
 
             case 8:
-                calculateRecycledWeight(records, count);
+                displayRecycledWeight(records, count);
                 break;
 
             case 9:
@@ -146,4 +162,8 @@ void runProgram(const string& filename)
         }
 
     } while (choice != 0);
+
+       delete[] records;
+    return 0;
 }
+

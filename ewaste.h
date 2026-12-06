@@ -13,7 +13,8 @@ using namespace std;
 #define DEFAULT_DATA_FILE "ewaste.txt"
 
 const char FIELD_DELIMITER = '|';
-const int  MAX_RECORDS     = 1000;   
+const int INITIAL_CAPACITY = 16; // Starting capacity, not a record limit.  
+const double MAX_WEIGHT = 1000.0;
 
 struct EWasteRecord
 {
@@ -27,7 +28,7 @@ struct EWasteRecord
 // ---------------- file_handler.cpp ----------------
 string               getDataFilename(int argc, char **argv);
 bool                 parseRecord(const string& line, EWasteRecord *rec);
-int                  loadRecords(EWasteRecord records[], int maxRecords, const string& filename);
+int loadRecords(EWasteRecord *&records, int &capacity, const string& filename);
 bool                 saveRecords(const EWasteRecord records[], int count,
                                  const string& filename);
 
@@ -40,6 +41,8 @@ void displayRecordRow(const EWasteRecord *rec);
 void displayGoodbye();
 
 // ---------------- record.cpp ----------------
+// CHANGED: Expand the dynamic array when needed.
+bool ensureCapacity(EWasteRecord *&records, int &capacity, int count);
 int searchRecordByID(const EWasteRecord records[], int count, const string& id);
 
 // ---------------- update_status.cpp ----------------
@@ -50,15 +53,18 @@ void deleteRecord(EWasteRecord records[], int *count, const string& filename);
 
 // ---------------- weight_calculation.cpp ----------------
 double calculateTotalWeight(const EWasteRecord records[], int count);
+double calculateCollectedWeight(const EWasteRecord records[], int count);
 void   displayTotalWeight(const EWasteRecord records[], int count);
 
 // ---------------- calculate.cpp ----------------
 double calculateRecycledWeight(const EWasteRecord records[], int count);
+void displayRecycledWeight(const EWasteRecord records[], int count);
 
 // ---------------- other members' files ----------------
+bool   isValidText(const string& value);
 string getNonEmptyInput(const string& prompt);                      
 int    getMenuChoice(int minimum, int maximum);                    
-void   runProgram(const string& filename);                         
+int    runProgram(const string& filename);                         
 void   generateRecyclingReport(const EWasteRecord records[], int count);
 void   generateSummaryReport(const EWasteRecord records[], int count);
 

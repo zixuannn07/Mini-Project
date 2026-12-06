@@ -1,1 +1,5 @@
-E007|TABLE LAMP|0.3|Not Recycled|Pending
+E007|TABLE LAMP|0.29999999999999999|Not Recycled|Pending
+E001|LAPTOP|3|Recycled|Collected
+E002|DESKTOP|5|Not Recycled|Collected
+E004|MONITOR|2.2999999999999998|Not Recycled|Pending
+E005|TABLET|2.2999999999999998|Recycled|Collected

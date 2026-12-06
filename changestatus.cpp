@@ -1,5 +1,7 @@
+// ============================================================================
 //programmer: Luqman Hadi
 //function: to change the pending status to collected when the e waste are collected
+// ============================================================================
 
 #include <iostream>
 #include "ewaste.hpp"

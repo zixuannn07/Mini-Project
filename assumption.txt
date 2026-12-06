@@ -1,0 +1,11 @@
+// Project Assumptions:
+
+// 1. A unique case-sensitive ID identifies each item; "0" is reserved.
+// 2. IDs and names cannot be blank or contain the pipe delimiter (|).
+// 3. The weight of each E-Waste item must be greater than 0 kg and must not exceed 1000 kg.
+// 4. An item must be Collected before it can be Recycled.
+// 5. The 1D array grows as needed, limited by memory and integer count range.
+// 6. One user/program instance operates on a regular local text file at a time.
+// 7. The .tmp and .bak names are reserved for the save process; recover a
+//    remaining .bak manually before restarting. No external file editing during use.
+// 8. Invalid or duplicate file records stop startup to protect the original file.
