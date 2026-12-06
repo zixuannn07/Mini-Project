@@ -6,11 +6,11 @@
 
 using namespace std;
 
-void updateCollectionStatus(vector<EWasteRecord>& records, const string& filename)
+void updateCollectionStatus(EWasteRecord records[], int count, const string& filename)
 {
     cout << "\n--- UPDATE COLLECTION STATUS ---\n";
 
-    if (records.empty())
+    if (count == 0)
     {
         cout << "No records available to update.\n";
         return;
@@ -24,7 +24,7 @@ void updateCollectionStatus(vector<EWasteRecord>& records, const string& filenam
             break;
         }
 
-        int index = searchRecordByID(records, id);
+        int index = searchRecordByID(records, count, id);
         if (index == -1)
         {
             cout << "Item with ID '" << id << "' not found. Please try again.\n";
@@ -33,7 +33,6 @@ void updateCollectionStatus(vector<EWasteRecord>& records, const string& filenam
 
         EWasteRecord& rec = records[index];
         displayRecordRow(&rec);
-        cout << "Collection Status : " << rec.collectionStatus << "\n";
 
         if (rec.collectionStatus == "Collected")
         {
@@ -46,7 +45,7 @@ void updateCollectionStatus(vector<EWasteRecord>& records, const string& filenam
             string oldStatus = rec.collectionStatus;
             rec.collectionStatus = "Collected";
 
-            if (saveRecords(records, filename))
+            if (saveRecords(records, count, filename))
             {
                 cout << "Collection status updated to Collected.\n";
             }

@@ -6,11 +6,11 @@
 
 using namespace std;
 
-void searchRecordUI(const vector<EWasteRecord>& records)
+void searchRecordUI(const EWasteRecord records[], int count)
 {
     cout << "\n--- SEARCH RECORD BY ID ---\n";
 
-    if (records.empty())
+    if (count == 0)
     {
         cout << "No records available to search.\n";
         return;
@@ -24,7 +24,7 @@ void searchRecordUI(const vector<EWasteRecord>& records)
             break;
         }
 
-        int index = searchRecordByID(records, id);
+        int index = searchRecordByID(records, count, id);
         if (index != -1)
         {
             cout << "\nItem Found!\n";

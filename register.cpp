@@ -2,6 +2,7 @@
 #include <limits>
 #include <sstream>
 #include "ewaste.hpp"
+#include <cmath>
 using namespace std;
 
 // ============================================================================
@@ -28,6 +29,11 @@ void registerEWaste(EWasteRecord records[],
 
     // Obtain ID
     record.id = getNonEmptyInput("Enter ID: ");
+    if (record.id == "0")
+{
+    cout << "ID cannot be 0!" << endl;
+    return;
+}
 
     // Check for duplicate ID
     if (searchRecordByID(records, count, record.id) != -1)
@@ -53,6 +59,7 @@ void registerEWaste(EWasteRecord records[],
         return;
     }
 
+    
     // Set initial status
     record.status = "Not Recycled";
     record.collectionStatus = "Pending";
@@ -72,3 +79,4 @@ void registerEWaste(EWasteRecord records[],
         cout << "Failed to save record!" << endl;
     }
 }
+

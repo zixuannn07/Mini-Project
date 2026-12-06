@@ -27,7 +27,7 @@ struct EWasteRecord
 // ---------------- file_handler.cpp ----------------
 string               getDataFilename(int argc, char **argv);
 bool                 parseRecord(const string& line, EWasteRecord *rec);
-void                 loadRecords(const string& filename, EWasteRecord records[], int *count);
+int                  loadRecords(EWasteRecord records[], int maxRecords, const string& filename);
 bool                 saveRecords(const EWasteRecord records[], int count,
                                  const string& filename);
 

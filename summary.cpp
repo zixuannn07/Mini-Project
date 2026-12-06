@@ -10,9 +10,9 @@ using namespace std;
 // ============================================================================
 
 // E-Waste records in the system.
-void generateSummaryReport(const vector<EWasteRecord>& records)
+void generateSummaryReport(const EWasteRecord records[], int count)
 {
-    double totalWeight = calculateTotalWeight(records);
+    double totalWeight = calculateTotalWeight(records, count);
 
     cout << "\n========================================\n";
     cout << "       E-WASTE MANAGEMENT OVERVIEW\n";
@@ -21,7 +21,7 @@ void generateSummaryReport(const vector<EWasteRecord>& records)
     cout << fixed << setprecision(2);
 
     // Check whether records are available
-    if (records.empty())
+    if (count == 0)
     {
         cout << "\nNo E-Waste records available.\n";
         cout << "Please register some records first.\n";
@@ -37,7 +37,7 @@ void generateSummaryReport(const vector<EWasteRecord>& records)
     string heaviestItem = records[0].itemName;
     string lightestItem = records[0].itemName;
 
-    for (size_t i = 1; i < records.size(); i++)
+    for (int i = 1; i < count; i++)
     {
         if (records[i].weight > heaviestWeight)
         {
@@ -55,7 +55,7 @@ void generateSummaryReport(const vector<EWasteRecord>& records)
     // Display management overview
     cout << "\n--- GENERAL INFORMATION ---\n";
 
-    cout << "Total Registered Items: "<< records.size() << endl;
+    cout << "Total Registered Items: "<< count << endl;
 
     cout << "Total E-Waste Weight: "<< totalWeight << " kg" << endl;
 

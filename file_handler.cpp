@@ -1,14 +1,17 @@
 // ============================================================================
 // Programmer : CHAN ZI XUAN
 // Purpose    : Reading records from / writing records to the data file.
-//              One record per line:  id|itemName|weight|status
+//              One record per line:  id|itemName|weight|status|collectionStatus
 // ============================================================================
 #include <iostream>
 #include <fstream>
 #include <sstream>
 #include <iomanip>
+#include <cmath>
 #include "ewaste.h"
 
+// Programmer: CHAN ZI XUAN
+// Purpose: Choose the input/output file name.
 string getDataFilename(int argc, char **argv)
 {
     if (argc > 1)
@@ -18,8 +21,8 @@ string getDataFilename(int argc, char **argv)
     return string(DEFAULT_DATA_FILE);
 }
 
-// Split one line into a record. Returns false if the line is invalid.
-// Split one line into a record. Returns false if the line is invalid.
+// Programmer: CHAN ZI XUAN
+// Purpose: Split one line into a record; reject invalid fields.
 bool parseRecord(const string &line, EWasteRecord *rec)
 {
     istringstream lineStream(line);
@@ -33,9 +36,18 @@ bool parseRecord(const string &line, EWasteRecord *rec)
         }
     }
 
+    if (lineStream.peek() != char_traits<char>::eof() ||
+        (!line.empty() && line.back() == FIELD_DELIMITER) ||
+        field[0] == "0" ||
+        field[0].find_first_not_of(" \t\r\n") == string::npos ||
+        field[1].find_first_not_of(" \t\r\n") == string::npos)
+    {
+        return false;
+    }
+
     istringstream weightStream(field[2]);
     char extra;
-    if (!(weightStream >> rec->weight) || rec->weight <= 0.0 || (weightStream >> extra))
+    if (!(weightStream >> rec->weight) || !isfinite(rec->weight) || rec->weight <= 0.0 || (weightStream >> extra))
     {
         return false;                   // weight is not a valid number
     }
@@ -48,6 +60,11 @@ bool parseRecord(const string &line, EWasteRecord *rec)
         return false;                   // unknown collection status
     }
 
+    if (field[3] == "Recycled" && field[4] != "Collected")
+    {
+        return false;
+    }
+
     rec->id               = field[0];
     rec->itemName         = field[1];
     rec->status           = field[3];
@@ -55,16 +72,19 @@ bool parseRecord(const string &line, EWasteRecord *rec)
     return true;
 }
 
-vector<EWasteRecord> loadRecords(const string &filename)
+// Programmer: CHAN ZI XUAN
+// Purpose: Load valid records into the array and return the record count.
+// Returns -1 if capacity is exceeded, so the original file is not overwritten.
+int loadRecords(EWasteRecord records[], int maxRecords, const string& filename)
 {
-    vector<EWasteRecord> records;
+    int count = 0;
     ifstream inFile(filename.c_str());
 
     if (!inFile)
     {
         cout << "Note: data file '" << filename
              << "' not found. Starting with an empty record list.\n";
-        return records;
+        return count;
     }
 
     string line;
@@ -81,7 +101,18 @@ vector<EWasteRecord> loadRecords(const string &filename)
         EWasteRecord temp;
         if (parseRecord(line, &temp))
         {
-            records.push_back(temp);
+            if (searchRecordByID(records, count, temp.id) != -1)
+            {
+                cout << "Warning: duplicate ID on line " << lineNo << " was skipped.\n";
+                continue;
+            }
+            if (count >= maxRecords)
+            {
+                cout << "Error: data file exceeds array capacity. No changes made.\n";
+                return -1;
+            }
+            records[count] = temp;
+            count++;
         }
         else
         {
@@ -90,12 +121,19 @@ vector<EWasteRecord> loadRecords(const string &filename)
         }
     }
 
+    if (inFile.bad())
+    {
+        cout << "Error reading data file. No changes made.\n";
+        return -1;
+    }
     inFile.close();
-    cout << records.size() << " record(s) loaded from '" << filename << "'.\n";
-    return records;
+    cout << count << " record(s) loaded from '" << filename << "'.\n";
+    return count;
 }
 
-bool saveRecords(const vector<EWasteRecord> &records, const string &filename)
+// Programmer: CHAN ZI XUAN
+// Purpose: Write all active array records to the text file.
+bool saveRecords(const EWasteRecord records[], int count, const string &filename)
 {
     ofstream outFile(filename.c_str());
 
@@ -106,7 +144,7 @@ bool saveRecords(const vector<EWasteRecord> &records, const string &filename)
     }
 
     outFile << setprecision(15);
-    for (size_t i = 0; i < records.size(); i++)
+    for (int i = 0; i < count; i++)
     {
         outFile << records[i].id               << FIELD_DELIMITER
                 << records[i].itemName         << FIELD_DELIMITER

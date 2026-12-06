@@ -40,6 +40,12 @@ void updateRecyclingStatus(EWasteRecord records[], int count, const string& file
     int option = getMenuChoice(1, 2);
 
     string newStatus = (option == 1) ? "Recycled" : "Not Recycled";
+    if (newStatus == "Recycled" &&
+    rec->collectionStatus != "Collected")
+{
+    cout << "This item has not been collected yet!" << endl;
+    return;
+}
 
     if (rec->status == newStatus)
     {

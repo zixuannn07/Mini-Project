@@ -9,17 +9,16 @@ using namespace std;
 // and overall recycling statistics.
 // ============================================================================
 
-
-void generateRecyclingReport(const vector<EWasteRecord>& records)
+void generateRecyclingReport(const EWasteRecord records[], int count)
 {
-    double totalWeight = calculateTotalWeight(records);
-    double recycledWeight = calculateRecycledWeight(records);
+    double totalWeight = calculateTotalWeight(records, count);
+    double recycledWeight = calculateRecycledWeight(records, count);
     double percentage = 0.0;
 
     int recycledCount = 0;
     int notRecycledCount = 0;
 
-    for (size_t i = 0; i < records.size(); i++)
+    for (int i = 0; i < count; i++)
     {
         if (records[i].status == "Recycled")
         {
@@ -40,13 +39,13 @@ void generateRecyclingReport(const vector<EWasteRecord>& records)
 
     cout << fixed << setprecision(2);
 
-    cout << "Total Registered Records: "<< records.size() << endl;
+    cout << "Total Registered Records: "<< count << endl;
 
-    cout << "Total Collected Weight: "<< totalWeight << " kg" << endl;
+    cout << "Total Registered Weight: "<< totalWeight << " kg" << endl;
 
     cout << "Total Recycled Weight: "<< recycledWeight << " kg" << endl;
 
-    cout << "Recycling Percentage: "<< percentage << "%" << endl;
+    cout << "Recycling Percentage (by registered weight): "<< percentage << "%" << endl;
 
     cout << "\n========== RECYCLING STATISTICS ==========\n";
 

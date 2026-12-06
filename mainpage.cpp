@@ -7,19 +7,78 @@ using namespace std;
 
 // ============================================================================
 // Programmer : Tan Ee Joe
-// Purpose    : Control the main menu and execute functions
+// Purpose    : Obtain valid text input from the user.
+// ============================================================================
+string getNonEmptyInput(const string& prompt)
+{
+    string value;
+
+    while (true)
+    {
+        cout << prompt;
+
+        if (!getline(cin, value))
+        {
+            exit(0);
+        }
+
+        if (value.find_first_not_of(" \t\r\n") != string::npos
+            && value.find('|') == string::npos)
+        {
+            return value;
+        }
+
+        cout << "Invalid input! Please try again." << endl;
+    }
+}
+
+// ============================================================================
+// Programmer : Tan Ee Joe
+// Purpose    : Obtain a valid menu choice.
 // ============================================================================
 
+int getMenuChoice(int minimum, int maximum)
+{
+    int choice;
+    string input;
+    char extra;
 
+    while (true)
+    {
+        cout << "Enter your choice: ";
+
+        if (!getline(cin, input))
+        {
+            exit(0);
+        }
+
+        stringstream stream(input);
+
+        if (stream >> choice &&
+            !(stream >> extra) &&
+            choice >= minimum &&
+            choice <= maximum)
+        {
+            return choice;
+        }
+
+        cout << "Invalid choice! Please try again." << endl;
+    }
+}
+
+// Programmer: Tan Ee Joe
+// Purpose: Load records and control the main menu.
 void runProgram(const string& filename)
 {
     int choice;
 
-    const int MAX_RECORDS = 1000;
-
+    // Load existing records from the text file
     EWasteRecord records[MAX_RECORDS];
-
     int count = loadRecords(records, MAX_RECORDS, filename);
+    if (count < 0)
+    {
+        return;
+    }
 
     do
     {
@@ -62,8 +121,8 @@ void runProgram(const string& filename)
                 break;
 
             case 6:
-                deleteRecord(records, count, filename);
-                break;
+                deleteRecord(records, &count, filename);
+                 break;
 
             case 7:
                 displayTotalWeight(records, count);
@@ -78,7 +137,7 @@ void runProgram(const string& filename)
                 break;
 
             case 10:
-                generateSummaryReport(records, count);
+                 generateSummaryReport(records, count);
                 break;
 
             case 0:

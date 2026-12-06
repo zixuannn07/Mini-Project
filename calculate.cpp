@@ -8,11 +8,11 @@ using namespace std;
 // Purpose: Calculate the total weight of recycled E-Waste.
 // ============================================================================
 
-double calculateRecycledWeight(const vector<EWasteRecord>& records)
+double calculateRecycledWeight(const EWasteRecord records[], int count)
 {
     double totalWeight = 0.0;
 
-    for (size_t i = 0; i < records.size(); i++)
+    for (int i = 0; i < count; i++)
     {
         if (records[i].status == "Recycled")
         {
@@ -20,9 +20,20 @@ double calculateRecycledWeight(const vector<EWasteRecord>& records)
         }
     }
 
-    cout << fixed << setprecision(2);
-    cout << "\n===== RECYCLED WEIGHT =====" << endl;
-    cout << "Total Recycled Weight: " << totalWeight << " kg" << endl;
-
     return totalWeight;
 }
+
+
+// ============================================================================
+// programmer: Gan Ee Hom
+// Purpose: Display the recycled weight when the user selects option 8.
+// ============================================================================
+
+void displayRecycledWeight(const EWasteRecord records[], int count)
+{
+    cout << fixed << setprecision(2);
+    cout << "\n===== RECYCLED WEIGHT =====" << endl;
+    cout << "Total Recycled Weight: " << calculateRecycledWeight(records, count)
+         << " kg" << endl;
+}
+

@@ -7,20 +7,22 @@
 #include "ewaste.h"
 
 // Returns the weight of ALL records in kg.
-double calculateTotalWeight(const vector<EWasteRecord>& records)
+double calculateTotalWeight(const EWasteRecord records[], int count)
 {
     double total = 0.0;
-    for (size_t i = 0; i < records.size(); i++)
+    for (int i = 0; i < count; i++)
     {
         total += records[i].weight;
     }
     return total;
 }
 
-void displayTotalWeight(const vector<EWasteRecord>& records)
+// Programmer: CHAN ZI XUAN
+// Purpose: Display the number of records and their total weight.
+void displayTotalWeight(const EWasteRecord records[], int count)
 {
     cout << fixed << setprecision(2);
     cout << "\n--- TOTAL REGISTERED WEIGHT ---\n";
-    cout << "Number of records      : " << records.size() << "\n";
-    cout << "Total registered weight: " << calculateTotalWeight(records) << " kg\n";
+    cout << "Number of records      : " << count << "\n";
+    cout << "Total registered weight: " << calculateTotalWeight(records, count) << " kg\n";
 }
