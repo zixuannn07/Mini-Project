@@ -46,6 +46,7 @@ string getNonEmptyInput(const string& prompt)
         {
             cout << "\nInput closed. Exiting program.\n";
             exit(0);
+            
         }
 
         if (isValidText(value))
@@ -132,7 +133,7 @@ int runProgram(const string& filename)
         switch (choice)
         {
             case 1:
-                registerEWaste(records, count, MAX_RECORDS, filename);
+               registerEWaste(records, count, MAX_RECORDS, filename);
                 break;
 
             case 2:

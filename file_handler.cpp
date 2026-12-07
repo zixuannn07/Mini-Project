@@ -174,7 +174,7 @@ bool saveRecords(const EWasteRecord records[], int count, const string& filename
     {
         outFile << records[i].id << FIELD_DELIMITER
                 << records[i].itemName << FIELD_DELIMITER
-                << records[i].weight << FIELD_DELIMITER
+                << fixed << setprecision(2)<< records[i].weight << FIELD_DELIMITER
                 << records[i].status << FIELD_DELIMITER
                 << records[i].collectionStatus << "\n";
     }
