@@ -28,18 +28,21 @@ void registerEWaste(EWasteRecord records[],
     // Obtain ID
     record.id = getNonEmptyInput("Enter ID: ");
 
-    if (record.id == "0")
-    {
-        cout << "ID cannot be 0!" << endl;
-        return;
-    }
 
-    // Check for duplicate ID
-    if (searchRecordByID(records, count, record.id) != -1)
-    {
-        cout << "ID already exists!" << endl;
-        return;
-    }
+while (record.id == "0")
+{
+    cout << "ID cannot be 0!" << endl;
+
+    record.id = getNonEmptyInput("Enter ID: ");
+}
+
+          
+while (searchRecordByID(records, count, record.id) != -1)
+{
+    cout << "ID already exists! Please try again." << endl;
+
+    record.id = getNonEmptyInput("Enter ID: ");
+}
 
     // Obtain item name
     record.itemName = getNonEmptyInput("Enter item name: ");
@@ -50,13 +53,15 @@ void registerEWaste(EWasteRecord records[],
     istringstream input(weightInput);
     char extra;
 
-    if (!(input >> record.weight) ||
+    while (!(input >> record.weight) ||
         !isfinite(record.weight) ||
         record.weight <= 0 ||
         (input >> extra))
     {
         cout << "Invalid weight!" << endl;
-        return;
+        string weightInput = getNonEmptyInput("Enter weight (kg): ");
+        input.clear();
+    input.str(weightInput);
     }
 
     // Set initial status
