@@ -1,10 +1,10 @@
-E007|TABLE LAMP|0.30|Not Recycled|Pending
 E001|LAPTOP|3.00|Recycled|Collected
-E002|DESKTOP|5.00|Not Recycled|Collected
+E002|DESKTOP|5.00|Recycled|Collected
+E003|HEADPHONE|0.80|Not Recycled|Pending
 E004|MONITOR|2.30|Not Recycled|Pending
-E005|TABLET|2.30|Recycled|Collected
-E009|MONITOR|2.00|Not Recycled|Pending
-E006|MOUSE|1.10|Not Recycled|Pending
-E0010|MOBILE PHONE|2.20|Not Recycled|Pending
-E008|IPAD|2.10|Not Recycled|Pending
-E000|CABLE|0.30|Not Recycled|Pending
+E005|TABLET|1.50|Recycled|Collected
+E006|MOUSE|0.60|Not Recycled|Pending
+E007|TABLE LAMP|1.50|Not Recycled|Pending
+E008|IPAD|1.80|Not Recycled|Pending
+E009|CABLE|0.30|Not Recycled|Pending
+E010|MOBILE PHONE|1.20|Not Recycled|Pending
