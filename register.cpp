@@ -25,23 +25,24 @@ void registerEWaste(EWasteRecord records[],
 
     cout << "\n===== REGISTER E-WASTE =====" << endl;
 
-    // Obtain ID
-    record.id = getNonEmptyInput("Enter ID: ");
 
 
-while (record.id == "0")
+while (true)
 {
-    cout << "ID cannot be 0!" << endl;
-
     record.id = getNonEmptyInput("Enter ID: ");
-}
 
-          
-while (searchRecordByID(records, count, record.id) != -1)
-{
-    cout << "ID already exists! Please try again." << endl;
-
-    record.id = getNonEmptyInput("Enter ID: ");
+    if (record.id == "0")
+    {
+        cout << "ID cannot be 0!" << endl;
+    }
+    else if (searchRecordByID(records, count, record.id) != -1)
+    {
+        cout << "ID already exists! Please try again." << endl;
+    }
+    else
+    {
+        break;
+    }
 }
 
     // Obtain item name
